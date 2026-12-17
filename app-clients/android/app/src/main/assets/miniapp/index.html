@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+<script>
+(function () {
+  if (window.__ringApiShim) return;
+  window.__ringApiShim = true;
+  var seq = 0;
+  var pending = {};
+  window.__ringApiCb = function (id, status, body) {
+    var entry = pending[id];
+    if (!entry) return;
+    delete pending[id];
+    if (status === 0) {
+      // Реальная причина от моста (DNS/таймаут/SSL) — чтобы миниап показал её.
+      entry.reject(new TypeError('ring-offline: ' + (body || 'нет ответа')));
+      return;
+    }
+    entry.resolve({
+      ok: status >= 200 && status < 300,
+      status: status,
+      text: function () { return Promise.resolve(body || ''); },
+      json: function () {
+        try { return Promise.resolve(JSON.parse(body || 'null')); }
+        catch (e) { return Promise.resolve({}); }
+      }
+    });
+  };
+  var origFetch = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = function (input, init) {
+    try {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      var host = window.location.origin;
+      var apiUrl = null;
+      if (url.indexOf('/api/') === 0) apiUrl = url;
+      else if (host && url.indexOf(host + '/api/') === 0) apiUrl = url.slice(host.length);
+      if (apiUrl !== null) {
+        var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+        var headers = {};
+        var raw = (init && init.headers) || (input && input.headers) || null;
+        if (raw) {
+          if (raw.forEach) { raw.forEach(function (v, k) { headers[k] = v; }); }
+          else { for (var k in raw) { headers[k] = raw[k]; } }
+        }
+        var body = (init && init.body) || '';
+        if (typeof body !== 'string') {
+          try { body = JSON.stringify(body); } catch (e) { body = String(body); }
+        }
+        seq += 1;
+        var id = seq;
+        return new Promise(function (resolve, reject) {
+          pending[id] = { resolve: resolve, reject: reject };
+          window.RingTeamNative.api(id, method, apiUrl, JSON.stringify(headers), body || '');
+          setTimeout(function () {
+            if (pending[id]) { delete pending[id]; reject(new TypeError('ring-offline: таймаут 60 с')); }
+          }, 60000);
+        });
+      }
+    } catch (e) { return Promise.reject(e); }
+    return origFetch ? origFetch(input, init) : Promise.reject(new TypeError('fetch unavailable'));
+  };
+})();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#101116" />
+    <meta name="color-scheme" content="dark" />
+    <title>Ring Encrypt — Управление</title>
+    <link href="/miniapp-dev/assets/fonts/fonts.css" rel="stylesheet" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+      /* Avoid FOUC before React mounts */
+      body { background: #101116; color: #f3f1fa; font-family: Montserrat, sans-serif; }
+    </style>
+    <script type="module" crossorigin src="/miniapp-dev/assets/index-D4DeBEM4.js"></script>
+    <link rel="stylesheet" crossorigin href="/miniapp-dev/assets/index-DLYyPPnE.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

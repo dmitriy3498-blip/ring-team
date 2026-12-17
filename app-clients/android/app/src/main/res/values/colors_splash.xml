@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_bg">#101116</color>
+    <color name="splash_ring">#C0A5FA</color>
+    <color name="splash_ring2">#A5C6BC</color>
+    <color name="splash_text">#F3F1FA</color>
+    <color name="splash_muted">#A09DAB</color>
+</resources>

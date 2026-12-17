@@ -1,0 +1,4 @@
+node_modules/
+app-clients/android/out/
+*.idsig
+.DS_Store

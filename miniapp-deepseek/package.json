@@ -1,0 +1,37 @@
+{
+  "name": "ring-encrypt-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 3335",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mantine/core": "9.4.1",
+    "@mantine/hooks": "9.4.1",
+    "@mantine/modals": "9.4.1",
+    "@mantine/notifications": "9.4.1",
+    "@tabler/icons-react": "^3.44.0",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.21",
+    "qrcode.react": "^4.2.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "xbytes": "^1.9.1",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "postcss": "^8.5.15",
+    "postcss-preset-mantine": "1.18.0",
+    "postcss-simple-vars": "^7.0.1",
+    "typescript": "~5.9.3",
+    "vite": "8.0.16"
+  }
+}

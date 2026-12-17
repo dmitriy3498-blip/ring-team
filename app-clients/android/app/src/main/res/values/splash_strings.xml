@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_title">RING TEAM</string>
+    <string name="splash_tagline">ЗАЩИЩЁННЫЙ ДОСТУП</string>
+    <string name="splash_initializing">Инициализация…</string>
+    <string name="splash_loading_keys">Загрузка ключей…</string>
+    <string name="splash_connecting">Подключение к серверу…</string>
+    <string name="splash_checking">Проверка доступа…</string>
+    <string name="splash_loading_app">Загрузка приложения…</string>
+</resources>

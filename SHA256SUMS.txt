@@ -1,0 +1,2 @@
+ebcc9632e9f28908e1f28a24bcbec54d8cb398ca1ff65a5cd18c1374d0ff90e0  /tmp/opencode/ring-team-public-source/RingTeam-7.1.19.apk
+0ab4dc5c226ac57a320026e9c16e0f38d4894944ffaa812e268dedeccf7e8c81  /tmp/opencode/ring-team-public-source/RingTeam-7.1.19-beta.apk

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Индиго-пятно: вторая «аврора» для глубины фона. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:centerX="0.5"
+        android:centerY="0.5"
+        android:gradientRadius="300dp"
+        android:startColor="#337C6CFF"
+        android:centerColor="#187C6CFF"
+        android:endColor="#00000000"
+        android:type="radial" />
+</shape>

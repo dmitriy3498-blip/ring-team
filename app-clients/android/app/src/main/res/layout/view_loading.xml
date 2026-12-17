@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/loading_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/splash_background"
+    android:clickable="true"
+    android:focusable="true">
+
+    <View
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_gravity="center"
+        android:alpha="0.8"
+        android:background="@drawable/splash_glow" />
+
+    <LinearLayout
+        android:id="@+id/loading_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="132dp"
+            android:layout_height="132dp">
+
+            <View
+                android:layout_width="132dp"
+                android:layout_height="132dp"
+                android:layout_gravity="center"
+                android:alpha="0.85"
+                android:background="@drawable/splash_glow" />
+
+            <View
+                android:id="@+id/loading_pulse"
+                android:layout_width="108dp"
+                android:layout_height="108dp"
+                android:layout_gravity="center"
+                android:alpha="0.5"
+                android:background="@drawable/splash_ring" />
+
+            <ImageView
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:elevation="8dp"
+                android:src="@mipmap/ic_launcher" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.12"
+            android:text="@string/splash_loading_app"
+            android:textColor="@color/splash_text"
+            android:textSize="13sp" />
+
+        <FrameLayout
+            android:id="@+id/loading_track"
+            android:layout_width="132dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/splash_progress_track">
+
+            <View
+                android:id="@+id/loading_shine"
+                android:layout_width="42dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/splash_shine" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

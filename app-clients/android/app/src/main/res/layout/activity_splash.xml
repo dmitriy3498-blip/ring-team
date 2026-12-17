@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/splash_background"
+    android:clipChildren="false">
+
+    <!-- Мягкое свечение вокруг логотипа: глубина без «плоского» фона. -->
+    <View
+        android:layout_width="360dp"
+        android:layout_height="360dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:alpha="0.75"
+        android:background="@drawable/splash_glow" />
+
+    <View
+        android:layout_width="520dp"
+        android:layout_height="520dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:alpha="0.55"
+        android:background="@drawable/splash_glow_indigo" />
+
+    <LinearLayout
+        android:id="@+id/splash_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="176dp"
+            android:layout_height="176dp"
+            android:layout_gravity="center_horizontal">
+
+            <View
+                android:layout_width="176dp"
+                android:layout_height="176dp"
+                android:layout_gravity="center"
+                android:alpha="0.85"
+                android:background="@drawable/splash_glow" />
+
+            <View
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                android:alpha="0.55"
+                android:background="@drawable/splash_ring_indigo" />
+
+            <View
+                android:id="@+id/splash_pulse"
+                android:layout_width="122dp"
+                android:layout_height="122dp"
+                android:layout_gravity="center"
+                android:alpha="0.55"
+                android:background="@drawable/splash_ring" />
+
+            <FrameLayout
+                android:id="@+id/splash_orbit"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center">
+
+                <View
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/splash_dot" />
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/splash_logo"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:elevation="10dp"
+                android:src="@mipmap/ic_launcher" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="26dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.18"
+            android:text="@string/splash_title"
+            android:textColor="@color/splash_text"
+            android:textSize="21sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="7dp"
+            android:letterSpacing="0.28"
+            android:text="@string/splash_tagline"
+            android:textColor="@color/splash_muted"
+            android:textSize="9sp" />
+
+        <TextView
+            android:id="@+id/splash_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="28dp"
+            android:letterSpacing="0.03"
+            android:text="@string/splash_initializing"
+            android:textColor="@color/splash_muted"
+            android:textSize="12sp" />
+
+        <FrameLayout
+            android:id="@+id/splash_track"
+            android:layout_width="184dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/splash_progress_track">
+
+            <View
+                android:id="@+id/splash_progress"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/splash_progress_fill" />
+
+            <View
+                android:id="@+id/splash_shine"
+                android:layout_width="44dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/splash_shine" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/splash_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="26dp"
+        android:letterSpacing="0.14"
+        android:textColor="@color/splash_muted"
+        android:textSize="9sp" />
+</RelativeLayout>
